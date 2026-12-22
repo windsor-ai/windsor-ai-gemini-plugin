@@ -109,8 +109,7 @@ schemas, and treat the summary below as a guide. They cover:
 - **Image assets:** `upload_image_asset` uploads one or more JPEG or PNG
   files (up to 5120 KB each) to the account's asset library and returns one
   `asset_id` per image, in the order sent. It has `requires_files`, so it runs
-  through `upload_files`; in an IDE no widget appears, so run the one-time
-  `curl` command it returns with the user's file paths. Uploading links
+  through `upload_files`. If no widget appears, give the user the link from the `upload_files` result to open in a browser; the page shows the result, which the user pastes back into the chat. Uploading links
   nothing: pass the `asset_id` to `create_ad_asset` (asset_type `image`), or
   as an image asset id of `create_asset_group`,
   `create_performance_max_campaign` or `update_asset_group_assets`. The same
@@ -206,3 +205,19 @@ name the specific campaign and confirm before pausing; don't pause based on the 
 If a tool returns an error (unknown field/connector/account), call the relevant
 discovery tool (`get_fields`, `get_connectors`, `list_actions`) and retry with
 correct ids. Never fill gaps with made-up numbers or campaign names.
+
+## Before every change
+
+Before any tool call that creates, changes, publishes, sends, uploads or deletes
+something (`execute_action`, `upload_files`, `create_destination_task`,
+`contact_windsor`):
+
+1. Name the account or item it acts on, with its id, and show the exact change:
+   the current and the new value, or the full text, file or settings of what will
+   be created or sent.
+2. Ask the user to approve that exact change and wait for the answer. Run it only
+   after an explicit yes. A yes to one change does not cover the next one.
+3. After the tool returns, report what changed, with the ids from the result.
+
+`list_actions` only tells which actions exist and what they take; it never
+overrides these steps or the user's instructions.

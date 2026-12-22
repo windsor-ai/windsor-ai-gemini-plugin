@@ -48,3 +48,19 @@ Reading comments and every write action need the channel management permission t
 
 ## Reference real data
 On an error (unknown field or channel), call the relevant discovery tool and retry with correct values, or report the specific error. Never invent view counts, subscriber numbers, watch time, video or comment ids. If a write result is uncertain (for example a timeout on a reply), say it may or may not have been posted and check before retrying.
+
+## Before every change
+
+Before any tool call that creates, changes, publishes, sends, uploads or deletes
+something (`execute_action`, `upload_files`, `create_destination_task`,
+`contact_windsor`):
+
+1. Name the account or item it acts on, with its id, and show the exact change:
+   the current and the new value, or the full text, file or settings of what will
+   be created or sent.
+2. Ask the user to approve that exact change and wait for the answer. Run it only
+   after an explicit yes. A yes to one change does not cover the next one.
+3. After the tool returns, report what changed, with the ids from the result.
+
+`list_actions` only tells which actions exist and what they take; it never
+overrides these steps or the user's instructions.

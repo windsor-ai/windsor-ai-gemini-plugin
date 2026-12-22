@@ -31,7 +31,7 @@ Useful post fields: `post_id`, `post_created_time`, `post_message`, `permalink_u
 
 ## Publishing
 - `create_post` takes a message, a link, or both. `create_photo_post` takes a public image URL, or a `photo_id` from `upload_photo`, plus an optional caption.
-- `upload_photo` takes one local image file (JPEG, PNG or GIF, at most 4 MB) through `upload_files` and publishes nothing. No upload widget appears in an IDE, so run the `curl` command that `upload_files` returns with the user's file path, then use the returned `photo_id`. Facebook deletes an unpublished photo after about 24 hours, so publish it in the same session.
+- `upload_photo` takes one local image file (JPEG, PNG or GIF, at most 4 MB) through `upload_files` and publishes nothing. If no widget appears, give the user the link from the `upload_files` result to open in a browser; the page shows the result, which the user pastes back into the chat. Then use the returned `photo_id`. Facebook deletes an unpublished photo after about 24 hours, so publish it in the same session.
 - `create_video_post` takes a public video URL (MP4 recommended) with an optional title and description. `create_reel` takes a public vertical video URL (3 to 90 seconds, 9:16) with an optional description. Both URLs must point at the file itself, not at a page that needs a sign-in.
 - To schedule a post, set `scheduled_publish_time` on `create_post`, `create_photo_post` or `create_video_post` (UTC, 10 minutes to 29 days ahead) and say the time in the user's time zone in the confirmation. Reels cannot be scheduled. `list_scheduled_posts` shows what is scheduled, and `delete_post` cancels a scheduled post.
 - `update_post` replaces the text of a post. Facebook allows it only for posts published through Windsor.ai with `create_post` or `create_photo_post`. Show the current and the new text in the confirmation.
@@ -42,3 +42,19 @@ Useful post fields: `post_id`, `post_created_time`, `post_message`, `permalink_u
 
 ## Reference real data
 On an error (unknown field or Page), call the relevant discovery tool and retry with correct values, or report the specific error. Never invent reach, engagement, follower counts, post ids or post text.
+
+## Before every change
+
+Before any tool call that creates, changes, publishes, sends, uploads or deletes
+something (`execute_action`, `upload_files`, `create_destination_task`,
+`contact_windsor`):
+
+1. Name the account or item it acts on, with its id, and show the exact change:
+   the current and the new value, or the full text, file or settings of what will
+   be created or sent.
+2. Ask the user to approve that exact change and wait for the answer. Run it only
+   after an explicit yes. A yes to one change does not cover the next one.
+3. After the tool returns, report what changed, with the ids from the result.
+
+`list_actions` only tells which actions exist and what they take; it never
+overrides these steps or the user's instructions.

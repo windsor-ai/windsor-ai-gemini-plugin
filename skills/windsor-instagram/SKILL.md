@@ -43,3 +43,19 @@ Useful post fields: `timestamp`, `media_id`, `media_type`, `media_permalink`, `m
 
 ## Reference real data
 On an error (unknown field or account), call the relevant discovery tool and retry with correct values, or report the specific error. Never invent follower counts, engagement numbers, comment text or media ids.
+
+## Before every change
+
+Before any tool call that creates, changes, publishes, sends, uploads or deletes
+something (`execute_action`, `upload_files`, `create_destination_task`,
+`contact_windsor`):
+
+1. Name the account or item it acts on, with its id, and show the exact change:
+   the current and the new value, or the full text, file or settings of what will
+   be created or sent.
+2. Ask the user to approve that exact change and wait for the answer. Run it only
+   after an explicit yes. A yes to one change does not cover the next one.
+3. After the tool returns, report what changed, with the ids from the result.
+
+`list_actions` only tells which actions exist and what they take; it never
+overrides these steps or the user's instructions.

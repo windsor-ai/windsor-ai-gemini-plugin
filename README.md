@@ -36,7 +36,6 @@ The skills come from the [Windsor.ai plugin for Claude Code](https://github.com/
 
 | Skill | Name in the Claude Code plugin |
 |---|---|
-| `windsor-business-data` | `business-data` |
 | `windsor-connect` | `windsor-connect` |
 | `windsor-create` | `windsor-create` |
 | `windsor-crm-insights` | `crm-insights` |

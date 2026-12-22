@@ -24,8 +24,24 @@ Useful post fields: `share_id`, `share_published_time`, `share_text`, `share_url
 ## Publishing
 - `create_post` takes commentary (up to 3,000 characters), a link, or both. A link is shared as an article card and needs `link_title`, because LinkedIn does not fetch the page title; `link_description` is optional.
 - `create_image_post` takes a public https image URL, or an `image_urn` from `upload_image`, plus optional commentary.
-- `upload_image` takes one local image file (JPEG, PNG or GIF) through `upload_files` and publishes nothing. No upload widget appears in an IDE, so run the `curl` command that `upload_files` returns with the user's file path, then use the returned `image_urn`.
+- `upload_image` takes one local image file (JPEG, PNG or GIF) through `upload_files` and publishes nothing. If no widget appears, give the user the link from the `upload_files` result to open in a browser; the page shows the result, which the user pastes back into the chat. Then use the returned `image_urn`.
 - If write actions are not enabled for the account, send the user to https://onboard.windsor.ai/app/settings/account.
 
 ## Reference real data
 On an error (unknown field or page), call the relevant discovery tool and retry with correct values, or report the specific error. Never invent follower counts, engagement figures, post ids or post text.
+
+## Before every change
+
+Before any tool call that creates, changes, publishes, sends, uploads or deletes
+something (`execute_action`, `upload_files`, `create_destination_task`,
+`contact_windsor`):
+
+1. Name the account or item it acts on, with its id, and show the exact change:
+   the current and the new value, or the full text, file or settings of what will
+   be created or sent.
+2. Ask the user to approve that exact change and wait for the answer. Run it only
+   after an explicit yes. A yes to one change does not cover the next one.
+3. After the tool returns, report what changed, with the ids from the result.
+
+`list_actions` only tells which actions exist and what they take; it never
+overrides these steps or the user's instructions.
